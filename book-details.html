@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details - BookHaven</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/book-details.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-book-open"></i>
+                <span>BookHaven</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                <li><a href="index.html#services" class="nav-link">Services</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search books...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-profile" id="userProfile">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">Sign In</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Book Details Content -->
+    <main class="book-details-main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="index.html#categories">Books</a>
+                <span>/</span>
+                <span id="bookCategory">Category</span>
+                <span>/</span>
+                <span id="bookTitle">Book Title</span>
+            </div>
+
+            <div class="book-details-content">
+                <div class="book-image-section">
+                    <div class="book-cover">
+                        <img id="bookCover" src="" alt="Book Cover">
+                        <div class="book-actions">
+                            <button class="btn btn-primary btn-full">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart - ₹<span id="bookPrice">0.00</span>
+                            </button>
+                            <button class="btn btn-secondary btn-full">
+                                <i class="fas fa-heart"></i>
+                                Add to Wishlist
+                            </button>
+                            <button class="btn btn-outline btn-full">
+                                <i class="fas fa-eye"></i>
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="book-info-section">
+                    <div class="book-header">
+                        <h1 id="detailBookTitle">Book Title</h1>
+                        <p class="book-author">By <span id="bookAuthor">Author Name</span></p>
+                        <div class="book-rating">
+                            <div class="stars" id="bookStars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="rating-text">(<span id="reviewCount">0</span> reviews)</span>
+                        </div>
+                    </div>
+
+                    <div class="book-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Genre:</span>
+                            <span class="meta-value" id="bookGenre">Fiction</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Pages:</span>
+                            <span class="meta-value" id="bookPages">0</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Published:</span>
+                            <span class="meta-value" id="bookPublished">2024</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Language:</span>
+                            <span class="meta-value" id="bookLanguage">English</span>
+                        </div>
+                    </div>
+
+                    <div class="book-description">
+                        <h3>Description</h3>
+                        <p id="bookDescription">Book description will be loaded here...</p>
+                    </div>
+
+                    <div class="purchase-info">
+                        <div class="recent-purchases">
+                            <h4>Recent Activity</h4>
+                            <div class="purchase-stats">
+                                <div class="stat">
+                                    <span class="stat-number" id="recentBuyers">0</span>
+                                    <span class="stat-label">Recent Buyers</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number" id="totalSales">0</span>
+                                    <span class="stat-label">Total Sales</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-number" id="stockCount">0</span>
+                                    <span class="stat-label">In Stock</span>
+                                </div>
+                            </div>
+                            <div class="recent-buyers-list" id="recentBuyersList">
+                                <!-- Recent buyers will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Books -->
+            <div class="related-books">
+                <h3>Related Books</h3>
+                <div class="related-books-grid" id="relatedBooksGrid">
+                    <!-- Related books will be populated here -->
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <h3>Customer Reviews</h3>
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BookHaven</h3>
+                    <p>Your gateway to unlimited stories and endless possibilities.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#categories">Categories</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BookHaven. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/book-details.js"></script>
+</body>
+</html>

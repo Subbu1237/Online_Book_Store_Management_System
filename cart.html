@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Cart - BookHaven</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/components.css">
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+    }
+    header nav {
+        padding: 10px;
+        background: #573d24bb; /* Website theme color */
+    }
+    header nav a {
+        color: lch(86.68% 7.82 109.51);
+        font-weight: bold;
+        text-decoration: none;
+        padding: 8px 15px;
+        background: #cc6606;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    header nav a:hover {
+        background: #b9690e;
+    }
+    .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid #ddd;
+    }
+    .cart-item-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .cart-item img {
+        width: 80px; /* Increased size */
+        height: auto;
+        border-radius: 5px;
+    }
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .quantity-control button {
+        width: 32px;
+        height: 32px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: 2px solid white;
+        background: #D4AF37; /* Gold */
+        color: #5B3A29; /* Brown */
+        cursor: pointer;
+        border-radius: 50%; /* Circle shape */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+    }
+    .quantity-control button:hover {
+        transform: scale(1.1);
+        background: #c09a2f; /* Slightly darker gold on hover */
+    }
+    .quantity-control span {
+        min-width: 20px;
+        text-align: center;
+        font-weight: bold;
+    }
+    .cart-total {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-align: right;
+    }
+    .checkout-btn {
+        display: block;
+        margin: 25px auto 0;
+        background: #613f12;
+        color: white;
+        font-size: 1rem;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    .checkout-btn:hover {
+        background: #535bf2;
+    }
+</style>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="index.html">Home</a>
+    </nav>
+</header>
+<main class="container">
+    <h1>Your Cart</h1>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"></div>
+    <button id="checkoutBtn" class="checkout-btn">Proceed to Pay</button>
+</main>
+<script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartContainer = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function updateCartCountBadge() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById('cartCount');
+        if (badge) badge.textContent = totalItems;
+    }
+
+    function renderCart() {
+        if (cart.length === 0) {
+            cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+            cartTotal.textContent = "";
+            updateCartCountBadge();
+            return;
+        }
+
+        cartContainer.innerHTML = cart.map((item, index) => `
+            <div class="cart-item">
+                <div class="cart-item-left">
+                    <img src="${item.cover}" alt="${item.title}">
+                    <span>${item.title}</span>
+                </div>
+                <div class="quantity-control">
+                    <button class="decrease" data-index="${index}">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="increase" data-index="${index}">+</button>
+                </div>
+            </div>
+        `).join('');
+
+        const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        cartTotal.textContent = `Total: $${totalPrice.toFixed(2)}`;
+        updateCartCountBadge();
+    }
+
+    cartContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('increase')) {
+            const index = e.target.dataset.index;
+            cart[index].quantity += 1;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+        if (e.target.classList.contains('decrease')) {
+            const index = e.target.dataset.index;
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+        window.location.href = 'checkout.html';
+    });
+
+    renderCart();
+</script>
+</body>
+</html>

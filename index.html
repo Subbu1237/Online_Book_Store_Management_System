@@ -1,0 +1,254 @@
+Contacts merchant Abu Kabira. Hey, Cortana. Hey, Cortana. Open Google. Play now where is. The code. Hey, Cortana. Reminder. Hey, Cortana. Hey, Cortana. <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHaven - Your Digital Library</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Book Animation -->
+    <div class="book-background">
+        <div class="book">
+            <div class="book-cover"></div>
+            <div class="book-pages"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-book-open"></i>
+                <span>BookHaven</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search books..." id="searchInput">
+                    <i class="fas fa-search"></i>
+                </div>
+               <div class="cart-section" id="cartSection">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                </div>
+
+               <div class="user-profile" id="userProfile">
+                   <i class="fas fa-user-circle"></i>
+                    <span id="userName">Sign In</span>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#" id="signInBtn">Sign In</a>
+                        <a href="#" id="signUpBtn">Sign Up</a>
+                        <a href="#" id="profileBtn" style="display: none;">Profile</a>
+                        <a href="#" id="signOutBtn" style="display: none;">Sign Out</a>
+                    </div>
+                </div>
+                <div class="mobile-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover Your Next Great Read</h1>
+                <p class="hero-subtitle">Explore thousands of books across every genre, from timeless classics to modern bestsellers</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary">Explore Books</button>
+                    <button class="btn btn-secondary">Join Now</button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Books</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50,000+</span>
+                    <span class="stat-label">Readers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Authors</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="categories-section">
+            <div class="container">
+                <h2 class="section-title">Book Categories</h2>
+                <div class="categories-filter">
+                    <button class="filter-btn active" data-category="all">All Categories</button>
+                    <button class="filter-btn" data-category="fiction">Fiction</button>
+                    <button class="filter-btn" data-category="non-fiction">Non-Fiction</button>
+                    <button class="filter-btn" data-category="sci-fi">Sci-Fi</button>
+                    <button class="filter-btn" data-category="mystery">Mystery</button>
+                    <button class="filter-btn" data-category="romance">Romance</button>
+                </div>
+                <div class="books-grid" id="booksGrid">
+                    <!-- Books will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fas fa-book-reader"></i>
+                        <h3>Digital Library</h3>
+                        <p>Access thousands of e-books and audiobooks anytime, anywhere</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Book Club</h3>
+                        <p>Join our community discussions and monthly book recommendations</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-shipping-fast"></i>
+                        <h3>Fast Delivery</h3>
+                        <p>Get your physical books delivered within 24 hours</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fas fa-star"></i>
+                        <h3>Reviews & Ratings</h3>
+                        <p>Read authentic reviews and discover your next favorite book</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">About BookHaven</h2>
+                        <p>Founded in 2020, BookHaven has become the premier destination for book lovers worldwide. We believe that every story deserves to be told and every reader deserves to find their perfect match.</p>
+                        <p>Our curated collection spans across all genres and formats, ensuring there's something for everyone in our digital haven.</p>
+                        <div class="about-features">
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Curated Collections</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Expert Recommendations</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Community Driven</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.pexels.com/photos/1370295/pexels-photo-1370295.jpeg?auto=compress&cs=tinysrgb&w=500" alt="About us">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modals -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="auth-container">
+                <div class="auth-form" id="signInForm">
+                    <h2>Sign In</h2>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                    </form>
+                    <p>Don't have an account? <a href="#" id="showSignUp">Sign up here</a></p>
+                </div>
+                <div class="auth-form" id="signUpForm" style="display: none;">
+                    <h2>Sign Up</h2>
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+                    </form>
+                    <p>Already have an account? <a href="#" id="showSignIn">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BookHaven</h3>
+                    <p>Your gateway to unlimited stories and endless possibilities.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#categories">Fiction</a></li>
+                        <li><a href="#categories">Non-Fiction</a></li>
+                        <li><a href="#categories">Sci-Fi</a></li>
+                        <li><a href="#categories">Mystery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section" id="contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> info@bookhaven.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Book St, Reading City</p>
+                </div>
+            </div>
+           
+        </div>
+    </footer>
+
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

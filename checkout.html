@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout - BookHaven</title>
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+<main class="container" style="display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+    <div style="
+        background: var(--surface-color, #2C1810);
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg, 0 10px 15px rgba(0,0,0,0.2));
+        padding: 2.5rem 2rem;
+        max-width: 700px;
+        width: 100%;
+        text-align: left;
+    ">
+        <h1 style="margin-bottom: 2rem; color: var(--primary-color, #D4AF37);">Checkout</h1>
+        <div id="checkoutSummary" style="margin-bottom: 2rem; font-size: 1.1rem;"></div>
+        <button id="confirmPurchase" class="btn btn-primary" style="width: 100%; font-size: 1.1rem;">Confirm Purchase</button>
+        <a href="cart.html" id="backToCart" style="display:block;text-align:center;margin-top:1rem;color:var(--primary-color,#D4AF37);">Back to Cart</a>
+    </div>
+</main> 
+<script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const summary = document.getElementById('checkoutSummary');
+
+    if (cart.length === 0) {
+        summary.innerHTML = "<p style='color:var(--text-secondary);'>Your cart is empty.</p>";
+        document.getElementById('confirmPurchase').disabled = true;
+    } else {
+        summary.innerHTML = `
+            <div style="display:table;width:100%;">
+                ${cart.map(item => `
+                    <div style="display:table-row;">
+                        <span style="display:table-cell;font-weight:500;padding:8px 0;border-bottom:1px solid var(--border-color,#404040);">${item.title}</span>
+                        <span style="display:table-cell;text-align:center;color:var(--primary-color,#D4AF37);padding:8px 0;border-bottom:1px solid var(--border-color,#404040);min-width:120px;">${item.quantity} × ₹${item.price}</span>
+                        <span style="display:table-cell;text-align:right;font-weight:bold;padding:8px 0;border-bottom:1px solid var(--border-color,#404040);min-width:90px;">₹${(item.price * item.quantity).toFixed(2)}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        summary.innerHTML += `<p style="margin-top:1.5rem;font-size:1.2rem;"><strong>Total: <span style="color:var(--primary-color,#D4AF37);">₹${total.toFixed(2)}</span></strong></p>`;
+    }
+
+    document.getElementById('confirmPurchase').addEventListener('click', () => {
+        if (cart.length === 0) return;
+        localStorage.removeItem('cart');
+        summary.innerHTML = '<h2 style="color:var(--primary-color,#D4AF37);">Order confirmed</h2><p>Thank you for shopping at BookHaven.</p>';
+        document.getElementById('confirmPurchase').style.display = 'none';
+        document.getElementById('backToCart').textContent = 'Continue Shopping';
+        document.getElementById('backToCart').href = 'index.html';
+    });
+</script>
+</body>
+</html>
